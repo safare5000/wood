@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نگارخانه چوبِ آونگ | آثار چوبی هنری تک‌نسخه (۱ از ۱)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design tokens and warm museum palette */
+    :root {
+      --bg-parchment: #F6F2EA;
+      --bg-linen: #EDE6D9;
+      --bg-card: #FAF7F2;
+      --walnut: #4A3525;
+      --umber: #6E4F3A;
+      --terracotta: #B4654A;
+      --charcoal: #26221E;
+      --stone: #6B6258;
+      --sand: #DDD4C6;
+      --sand-dark: #C8BCAA;
+      --status-avail-bg: #E9EFE8;
+      --status-avail-text: #2F5238;
+      --status-sold-bg: #EAE3DA;
+      --status-sold-text: #7A6E62;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-soft: 0 12px 36px rgba(42, 31, 22, 0.06);
+      --shadow-hover: 0 20px 48px rgba(42, 31, 22, 0.11);
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Base reset and typography */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-parchment);
+      color: var(--charcoal);
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--charcoal);
+      line-height: 1.85;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 500;
+      color: var(--charcoal);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--stone);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Layout container */
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Sticky minimal header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(246, 242, 234, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--walnut);
+      display: grid;
+      place-items: center;
+      color: var(--walnut);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--walnut);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--stone);
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--stone);
+      padding: 0.4rem 0;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--terracotta);
+      transition: width 0.3s var(--transition-smooth);
+    }
+
+    .nav-links a:hover {
+      color: var(--walnut);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 0.5rem;
+      color: var(--walnut);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      border-bottom: 1px solid var(--sand);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background-color: var(--terracotta);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 500;
+      color: var(--walnut);
+      margin-bottom: 1.5rem;
+      line-height: 1.38;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--stone);
+      max-width: 540px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.3s var(--transition-smooth);
+    }
+
+    .btn-primary {
+      background-color: var(--walnut);
+      color: var(--bg-parchment);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--umber);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--sand-dark);
+      color: var(--walnut);
+      background-color: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--walnut);
+      background-color: rgba(74, 53, 37, 0.04);
+    }
+
+    .btn-terracotta {
+      background-color: var(--terracotta);
+      color: #FFFDF9;
+    }
+
+    .btn-terracotta:hover {
+      background-color: #9D543B;
+      transform: translateY(-1px);
+    }
+
+    .hero-visual {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-visual-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #EFE9DE;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-visual-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--stone);
+    }
+
+    /* Section shared styling */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      color: var(--walnut);
+      font-weight: 500;
+    }
+
+    .section-desc {
+      max-width: 520px;
+      font-size: 0.94rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Quiet filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--stone);
+      border: 1px solid transparent;
+      background-color: transparent;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .filter-btn:hover {
+      color: var(--walnut);
+      background-color: var(--bg-linen);
+    }
+
+    .filter-btn.active {
+      color: var(--walnut);
+      background-color: var(--bg-linen);
+      border-color: var(--sand-dark);
+      font-weight: 500;
+    }
+
+    .filter-count {
+      font-size: 0.76rem;
+      color: var(--stone);
+      opacity: 0.85;
+    }
+
+    /* Gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+    }
+
+    .art-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s var(--transition-smooth), border-color 0.3s ease;
+    }
+
+    .art-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--sand-dark);
+    }
+
+    .art-card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-linen);
+      overflow: hidden;
+    }
+
+    .art-card-media svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.6s var(--transition-smooth);
+    }
+
+    .art-card:hover .art-card-media svg {
+      transform: scale(1.03);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+
+    .status-available {
+      background-color: rgba(233, 239, 232, 0.92);
+      color: var(--status-avail-text);
+      border: 1px solid rgba(47, 82, 56, 0.18);
+    }
+
+    .status-sold {
+      background-color: rgba(234, 227, 218, 0.92);
+      color: var(--status-sold-text);
+      border: 1px solid rgba(122, 110, 98, 0.22);
+    }
+
+    .art-card-body {
+      padding: 1.4rem 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .art-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--stone);
+      margin-bottom: 0.45rem;
+    }
+
+    .art-card-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--walnut);
+      margin-bottom: 0.35rem;
+    }
+
+    .art-card-subtitle {
+      font-size: 0.86rem;
+      color: var(--stone);
+      margin-bottom: 1.25rem;
+      line-height: 1.65;
+    }
+
+    .art-card-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--sand);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .art-price {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .art-price.muted {
+      color: var(--stone);
+      font-weight: 400;
+    }
+
+    .art-link-hint {
+      font-size: 0.82rem;
+      color: var(--terracotta);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* About Studio section */
+    .about-section {
+      background-color: var(--bg-linen);
+      border-top: 1px solid var(--sand);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-quote {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: var(--walnut);
+      font-weight: 400;
+      padding-right: 1.5rem;
+      border-right: 2px solid var(--terracotta);
+      margin-bottom: 1.75rem;
+    }
+
+    .about-pillars {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.02rem;
+      color: var(--walnut);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pillar-num {
+      font-size: 0.78rem;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+    }
+
+    /* Care & Shipping section */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .care-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+    }
+
+    .care-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-linen);
+      color: var(--walnut);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .care-card h3 {
+      font-size: 1.08rem;
+      color: var(--walnut);
+      margin-bottom: 0.6rem;
+    }
+
+    .care-card p {
+      font-size: 0.91rem;
+    }
+
+    /* Direct Order section */
+    .order-section {
+      background-color: var(--bg-linen);
+      border-top: 1px solid var(--sand);
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .order-summary-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      position: sticky;
+      top: 96px;
+    }
+
+    .selected-preview {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-linen);
+      aspect-ratio: 4 / 3;
+      margin-bottom: 1.15rem;
+      border: 1px solid var(--sand);
+    }
+
+    .order-form-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--walnut);
+      margin-bottom: 0.45rem;
+    }
+
+    .req-star {
+      color: var(--terracotta);
+      margin-right: 0.2rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1px solid var(--sand-dark);
+      border-radius: var(--radius-sm);
+      background-color: #FFFDF9;
+      color: var(--charcoal);
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--walnut);
+      box-shadow: 0 0 0 3px rgba(74, 53, 37, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: #A63A2B;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* Receipt box */
+    .receipt-box {
+      display: none;
+      background-color: #FAF7F2;
+      border: 1px solid var(--walnut);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+    }
+
+    .receipt-box.visible {
+      display: block;
+      animation: fadeUp 0.45s var(--transition-smooth);
+    }
+
+    .receipt-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .receipt-check {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--status-avail-bg);
+      color: var(--status-avail-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .tracking-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: var(--bg-linen);
+      border: 1px dashed var(--walnut);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .tracking-code {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--walnut);
+      letter-spacing: 0.06em;
+      direction: ltr;
+    }
+
+    .receipt-details {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .receipt-row span:first-child {
+      color: var(--stone);
+    }
+
+    .receipt-row span:last-child {
+      color: var(--charcoal);
+      font-weight: 500;
+      text-align: left;
+    }
+
+    /* Artwork Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(38, 34, 30, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--sand-dark);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background-color: rgba(246, 242, 234, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1rem 1.75rem;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--sand-dark);
+      display: grid;
+      place-items: center;
+      color: var(--walnut);
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--bg-linen);
+    }
+
+    .modal-content-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 2.5rem;
+      padding: 2rem 2.25rem 2.5rem;
+    }
+
+    .modal-main-stage {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-linen);
+      border: 1px solid var(--sand);
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+
+    .modal-main-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .zoom-hint-btn {
+      position: absolute;
+      bottom: 0.9rem;
+      left: 0.9rem;
+      background-color: rgba(38, 34, 30, 0.72);
+      color: #FFFDF9;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .zoom-hint-btn:hover {
+      background-color: rgba(38, 34, 30, 0.9);
+    }
+
+    .angle-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+
+    .angle-thumb {
+      border: 1.5px solid var(--sand);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-linen);
+      padding: 0;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .angle-thumb.active {
+      border-color: var(--walnut);
+      box-shadow: 0 0 0 2px rgba(74, 53, 37, 0.14);
+    }
+
+    .angle-thumb-visual {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .angle-thumb-label {
+      display: block;
+      font-size: 0.72rem;
+      padding: 0.35rem 0.25rem;
+      color: var(--stone);
+      background-color: var(--bg-card);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .angle-thumb.active .angle-thumb-label {
+      color: var(--walnut);
+      font-weight: 500;
+    }
+
+    .story-block {
+      margin: 1.35rem 0 1.65rem;
+      padding: 1.25rem 1.35rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+    }
+
+    .story-block h4 {
+      font-size: 0.9rem;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .story-block p {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--charcoal);
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.65rem;
+      font-size: 0.88rem;
+    }
+
+    .specs-table tr {
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .specs-table th {
+      text-align: right;
+      font-weight: 400;
+      color: var(--stone);
+      padding: 0.62rem 0;
+      width: 42%;
+    }
+
+    .specs-table td {
+      text-align: left;
+      font-weight: 500;
+      color: var(--charcoal);
+      padding: 0.62rem 0;
+    }
+
+    .sold-notice {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-linen);
+      border: 1px solid var(--sand-dark);
+      color: var(--stone);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(24, 21, 18, 0.94);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem 1.75rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #EFE9DE;
+      font-size: 0.9rem;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lb-btn {
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #EFE9DE;
+      font-size: 0.84rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      position: relative;
+      margin: 1rem 0;
+    }
+
+    .lightbox-svg-wrap {
+      width: min(88vw, 920px);
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.35s var(--transition-smooth);
+      transform-origin: center center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-svg-wrap.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      color: #DDD4C6;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: #26221E;
+      color: #DDD4C6;
+      padding: 4rem 0 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(221, 212, 198, 0.16);
+      margin-bottom: 1.75rem;
+    }
+
+    .site-footer h3 {
+      color: #F6F2EA;
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .site-footer p, .site-footer li {
+      color: #B8AEA2;
+      font-size: 0.88rem;
+      line-height: 1.9;
+    }
+
+    .footer-list {
+      list-style: none;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #968C80;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive rules */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid,
+      .order-layout,
+      .modal-content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .order-summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        background-color: var(--bg-parchment);
+        border-bottom: 1px solid var(--sand);
+        flex-direction: column;
+        padding: 1.25rem 1.5rem;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .gallery-grid,
+      .care-grid,
+      .form-row,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+
+      section {
+        padding: 3.5rem 0;
+      }
+
+      .modal-content-grid {
+        padding: 1.25rem;
+      }
+
+      .angle-thumbs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky minimal navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="نگارخانه چوبِ آونگ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">نگارخانه چوبِ آونگ</span>
+          <span class="brand-sub">آثار چوبی هنری تک‌نسخه (۱ از ۱)</span>
+        </span>
+      </a>
+
+      <nav aria-label="منوی اصلی">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#gallery">گالری آثار</a></li>
+          <li><a href="#about">درباره کارگاه</a></li>
+          <li><a href="#care">ارسال و نگهداری</a></li>
+          <li><a href="#order">ثبت سفارش</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="باز کردن منو" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="7" x2="21" y2="7"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Serene Gallery Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">مجموعه‌ی آثار تک‌نسخه ۱ از ۱ — فصل ۱۴۰۴</span>
+          <h1>گفت‌وگوی آرامِ دست، زمان و حافظه‌ی چوب</h1>
+          <p class="hero-lead">
+            در نگارخانه چوبِ آونگ، هیچ قطعه‌ای تکرار نمی‌شود. هر اثر از تنه یا ریشه‌ی درختان افتاده و خشک‌شده‌ی طبیعی، پس از سال‌ها خشک‌شدن آرام و تراشِ دستی، به تندیسی یگانه بدل می‌شود که شناسنامه و روایتِ زیسته‌ی خود را همراه دارد.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary">مشاهده‌ی مجموعه آثار</a>
+            <a href="#about" class="btn btn-outline">فلسفه کارگاه آونگ</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-frame" id="heroShowcase" aria-label="نمای شاخص اثر سکوتِ ریشه"></div>
+          <div class="hero-visual-caption">
+            <span>اثر شاخص: «سکوتِ ریشه» — ریشه گردوی سیاه کهن‌سال</span>
+            <span>کد: CH-۱۴۰۴-۰۱</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">تالار نمایش</span>
+            <h2 class="section-title">مجموعه آثار تک‌نسخه</h2>
+            <p class="section-desc">
+              روی هر اثر کلیک کنید تا زوایای مختلف، بافت چوب، جزئیات اتصال، مقیاس در فضا و داستان ساخت آن را با آرامش بررسی کنید.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="فیلتر وضعیت آثار" id="filterBar"></div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- About Artist & Studio -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">کارگاه و هنرمند</span>
+            <h2 class="section-title">درباره کارگاه چوبِ آونگ</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <blockquote class="about-quote">
+              «ما چوب را وادار به پذیرشِ فرمی از پیش‌تعیین‌شده نمی‌کنیم؛ بلکه آن‌قدر به رگه‌ها، گره‌ها و ترک‌هایش گوش می‌سپاریم تا فرمِ پنهانِ درونش خود را نشان دهد.»
+            </blockquote>
+            <p style="margin-bottom: 1.25rem;">
+              کارگاه آونگ در سال ۱۳۹۸ با رویکردی میان‌رشته‌ای میان مجسمه‌سازی معاصر و هنرهای سنتی چوب بنیان‌گذاری شد. تمام آثار این مجموعه در فضای آرام کارگاه، با ابزارهای دستی مانند مغار، رنده‌های ژاپنی و خراطیِ کنترل‌شده شکل می‌گیرند و هیچ‌گونه خط تولید انبوه یا قالب تکراری در آن وجود ندارد.
+            </p>
+            <p>
+              تمامی قطعات همراه با <strong>شناسنامه‌ی اصالت امضاشده</strong> (شامل نام اثر، کد یکتا، گونه چوب، تاریخ ساخت و امضای هنرمند) به مجموعه‌داران و علاقه‌مندان هنرهای چوبی تقدیم می‌شوند.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <article class="pillar-card">
+              <h3><span class="pillar-num">۰۱</span> تأمین پایدار بدون قطع درخت زنده</h3>
+              <p>تمامی چوب‌های کارگاه از درختان افتاده در طوفان، هرس‌های ضروری باغ‌های کهن یا تنه‌های بازیافتیِ خشک‌شده تأمین می‌شوند تا زیستِ هیچ درخت زنده‌ای مختل نشود.</p>
+            </article>
+            <article class="pillar-card">
+              <h3><span class="pillar-num">۰۲</span> خشک‌کردن طبیعی ۲ تا ۴ ساله</h3>
+              <p>پیش از آغاز تراش، هر توده چوب میان ۲ تا ۴ سال در هوای آزاد و انبارِ کنترل‌شده استراحت می‌کند تا رطوبت درونی آن به تعادل برسد و تنش‌های ساختاری کاهش یابد.</p>
+            </article>
+            <article class="pillar-card">
+              <h3><span class="pillar-num">۰۳</span> احترام به گره، ترک و یگانگی (۱ از ۱)</h3>
+              <p>ترک‌ها و گره‌های طبیعی چوب نقص نیستند، بلکه حافظه‌ی سالیانِ درخت‌اند. گاه آن‌ها را با پیوندهای پروانه‌ای برنجی مهار می‌کنیم و گاه همان‌گونه زنده و اصیل حفظشان می‌کنیم.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care & Shipping Guide -->
+    <section id="care">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">راهنمای مجموعه‌داران</span>
+            <h2 class="section-title">شرایط ارسال و نگهداری از آثار چوبی</h2>
+            <p class="section-desc">
+              چوب ماده‌ای زنده و تنفس‌پذیر است. رعایت چند اصل ساده باعث می‌شود اثر هنری شما برای دهه‌ها زیبایی و پایداری خود را حفظ کند.
+            </p>
+          </div>
+        </div>
+
+        <div class="care-grid">
+          <article class="care-card">
+            <div class="care-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <h3>کنترل رطوبت و دمای پایدار محیط</h3>
+            <p>بهترین رطوبت نسبی برای نگهداری آثار چوبی هنری بین ۴۰ تا ۵۵ درصد و دمای ایده‌آل بین ۱۸ تا ۲۴ درجه سانتی‌گراد است. تغییرات ناگهانی رطوبت می‌تواند باعث انبساط یا انقباض جزئی در بافت چوب طبیعی شود.</p>
+          </article>
+
+          <article class="care-card">
+            <div class="care-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+              </svg>
+            </div>
+            <h3>دوری از آفتاب مستقیم و منابع حرارتی</h3>
+            <p>از قرار دادن اثر در معرض تابش مستقیم و مداوم آفتاب، کنار شوفاژ، شومینه، بخاری یا روبه‌روی دریچه مستقیم کولر خودداری کنید؛ نور شدید فرابنفش به مرور رنگ طبیعی چوب را دگرگون می‌کند.</p>
+          </article>
+
+          <article class="care-card">
+            <div class="care-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>گردگیری و تغذیه دوره‌ای سطح چوب</h3>
+            <p>برای نظافت روزمره تنها از دستمال نخی نرم و خشک استفاده کنید و هرگز از شوینده‌های شیمیایی یا الکل بهره نبرید. هر ۶ تا ۱۲ ماه یک‌بار می‌توان سطح چوب را با لایه‌ای بسیار نازک از روغن گیاهی یا موم زنبور عسل تغذیه کرد.</p>
+          </article>
+
+          <article class="care-card">
+            <div class="care-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3>بسته‌بندی موزه‌ای و ارسال ایمن</h3>
+            <p>هر اثر در جعبه‌ی محافظ اختصاصی با فوم قالب‌گیری‌شده، لایه‌ی ضدضربه، بسته‌ی تنظیم رطوبت و شناسنامه اصالت امضاشده بسته‌بندی می‌شود و با هماهنگی مستقیم و بیمه کامل به سراسر کشور ارسال می‌گردد.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct In-Page Ordering Section -->
+    <section id="order" class="order-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">درخواست تملک</span>
+            <h2 class="section-title">ثبت سفارش مستقیم اثر تک‌نسخه</h2>
+            <p class="section-desc">
+              سفارش خود را مستقیماً در همین صفحه ثبت کنید. بلافاصله پس از ثبت، اثر به نام شما رزرو شده و کد رهگیری رسمی صادر می‌شود.
+            </p>
+          </div>
+        </div>
+
+        <div class="order-layout">
+          <!-- Selected artwork preview -->
+          <aside class="order-summary-card" id="orderSummaryCard">
+            <div class="selected-preview" id="orderPreviewVisual"></div>
+            <div id="orderPreviewMeta"></div>
+          </aside>
+
+          <!-- Order form and receipt container -->
+          <div>
+            <div class="order-form-card" id="orderFormCard">
+              <form id="orderForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="artworkSelect">انتخاب یا تأیید اثر موجود<span class="req-star">*</span></label>
+                  <select class="form-control" id="artworkSelect" required></select>
+                  <div class="form-error" id="errArtwork">لطفاً یکی از آثار موجود را انتخاب کنید.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="buyerName">نام و نام خانوادگی<span class="req-star">*</span></label>
+                  <input type="text" class="form-control" id="buyerName" placeholder="مثلاً: سهراب سپهری" required>
+                  <div class="form-error" id="errName">لطفاً نام و نام خانوادگی خود را وارد کنید.</div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="buyerPhone">شماره تماس<span class="req-star">*</span></label>
+                    <input type="tel" class="form-control" id="buyerPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" style="text-align: right;" required>
+                    <div class="form-error" id="errPhone">لطفاً شماره تماس معتبر وارد کنید.</div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="buyerEmail">ایمیل (اختیاری)</label>
+                    <input type="email" class="form-control" id="buyerEmail" placeholder="name@example.com" dir="ltr" style="text-align: right;">
+                    <div class="form-error" id="errEmail">لطفاً نشانی ایمیل معتبر وارد کنید.</div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="buyerAddress">آدرس دقیق ارسال<span class="req-star">*</span></label>
+                  <textarea class="form-control" id="buyerAddress" placeholder="استان، شهر، خیابان، پلاک، واحد و کد پستی" required></textarea>
+                  <div class="form-error" id="errAddress">لطفاً آدرس دقیق ارسال را وارد کنید.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="buyerNote">یادداشت خریدار (اختیاری)</label>
+                  <textarea class="form-control" id="buyerNote" style="min-height: 76px;" placeholder="زمان مناسب برای هماهنگی تماس، درخواست بسته‌بندی هدیه یا هر نکته‌ی دیگر..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitOrderBtn" style="width: 100%;">
+                  تأیید و ثبت سفارش اثر تک‌نسخه
+                </button>
+              </form>
+            </div>
+
+            <!-- Official Receipt Panel -->
+            <div class="receipt-box" id="receiptBox" aria-live="polite">
+              <div class="receipt-header">
+                <div class="receipt-check" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 style="color: var(--walnut); font-size: 1.15rem;">رسید ثبت سفارش و رزرو اثر</h3>
+                  <p style="font-size: 0.85rem;">اثر انتخابی شما با موفقیت در گالری به وضعیت «رزرو / واگذار شده» تغییر یافت.</p>
+                </div>
+              </div>
+
+              <div class="tracking-pill">
+                <div>
+                  <div style="font-size: 0.78rem; color: var(--stone);">کد رهگیری رسمی سفارش</div>
+                  <div class="tracking-code" id="receiptTrackingCode">AVG-1405-0000</div>
+                </div>
+                <button type="button" class="btn btn-outline" id="copyCodeBtn" style="padding: 0.45rem 0.95rem; font-size: 0.82rem;">
+                  کپی کد رهگیری
+                </button>
+              </div>
+
+              <div class="receipt-details" id="receiptDetails"></div>
+
+              <p style="font-size: 0.86rem; margin-bottom: 1.25rem;">
+                همکاران ما در کارگاه آونگ ظرف ۲۴ ساعت آینده برای هماهنگی نهایی، آماده‌سازی بسته‌بندی موزه‌ای و ارسال اثر با شما تماس خواهند گرفت.
+              </p>
+
+              <button type="button" class="btn btn-outline" id="newOrderBtn">ثبت سفارش برای اثر دیگر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Serene Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>نگارخانه چوبِ آونگ</h3>
+          <p>
+            کارگاه و نمایشگاه تخصصی مجسمه‌ها و ظروف هنری چوبی تک‌نسخه (۱ از ۱). ساخته‌شده با احترام به طبیعت، سکوت و ماندگاریِ دست‌ساخته‌های اصیل.
+          </p>
+        </div>
+        <div>
+          <h3>نشانی کارگاه و بازدید حضوری</h3>
+          <ul class="footer-list">
+            <li>تهران، خیابان کریم‌خان زند، کوچه آبان جنوبی، پلاک ۱۴، طبقه همکف</li>
+            <li>بازدید حضوری: سه‌شنبه تا جمعه، ساعت ۱۵ تا ۱۹ (با هماهنگی قبلی)</li>
+            <li>تلفن کارگاه: ۰۲۱-۸۸۹۴۱۲۳۰</li>
+          </ul>
+        </div>
+        <div>
+          <h3>دسترسی سریع</h3>
+          <ul class="footer-list">
+            <li><a href="#gallery">تالار نمایش آثار</a></li>
+            <li><a href="#about">درباره کارگاه و هنرمند</a></li>
+            <li><a href="#care">راهنمای نگهداری چوب</a></li>
+            <li><a href="#order">ثبت سفارش مستقیم</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ۱۴۰۴ نگارخانه چوبِ آونگ — تمامی حقوق محفوظ است.</span>
+        <span>هر اثر، روایتی یگانه از یک درخت است.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Artwork Detail Exhibition Modal -->
+  <div class="modal-backdrop" id="artworkModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top-bar">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span id="modalCode" style="font-size: 0.82rem; color: var(--stone);"></span>
+          <span id="modalStatusBadge" class="status-badge" style="position: static;"></span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="بستن پنجره">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-content-grid">
+        <!-- Left/Visual column -->
+        <div>
+          <div class="modal-main-stage" id="modalMainStage" title="برای بزرگ‌نمایی کلیک کنید"></div>
+          <div class="angle-thumbs" id="modalAngleThumbs"></div>
+        </div>
+
+        <!-- Right/Editorial column -->
+        <div>
+          <h2 id="modalTitle" style="font-size: 1.75rem; color: var(--walnut); margin-bottom: 0.35rem;"></h2>
+          <p id="modalSubtitle" style="font-size: 0.95rem; margin-bottom: 0.9rem;"></p>
+          <div id="modalPrice" style="font-size: 1.25rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem;"></div>
+
+          <div class="story-block">
+            <h4>داستان و روایت اثر</h4>
+            <p id="modalStory"></p>
+          </div>
+
+          <table class="specs-table" aria-label="مشخصات فنی اثر">
+            <tbody id="modalSpecsBody"></tbody>
+          </table>
+
+          <div id="modalActionArea"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- High-Resolution Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="مشاهده با وضوح بالا">
+    <div class="lightbox-bar">
+      <span id="lbCaption"></span>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lbZoomBtn">بزرگ‌نمایی</button>
+        <button type="button" class="lb-btn" id="lbCloseBtn">بستن (Esc)</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage">
+      <div class="lightbox-svg-wrap" id="lbSvgWrap"></div>
+    </div>
+
+    <div class="lightbox-nav">
+      <button type="button" class="lb-btn" id="lbPrevBtn">زاویه قبلی</button>
+      <span id="lbCounter"></span>
+      <button type="button" class="lb-btn" id="lbNextBtn">زاویه بعدی</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Convert Latin digits to Persian digits for consistent UI typography */
+      function toFaDigits(input) {
+        var faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(input).replace(/\d/g, function (d) {
+          return faDigits[parseInt(d, 10)];
+        });
+      }
+
+      /* View labels for all 4 angles */
+      var VIEW_LABELS = [
+        'نمای کلی اثر',
+        'بافت و رگه‌های چوب',
+        'جزئیات اتصال و حکاکی',
+        'مقیاس در فضا'
+      ];
+
+      /* Core dataset of 7 one-of-a-kind artworks */
+      var ARTWORKS = [
+        {
+          id: 'CH-1404-01',
+          codeFa: 'CH-۱۴۰۴-۰۱',
+          title: 'سکوتِ ریشه',
+          subtitle: 'کاسه مجسمه‌وار از ریشه گردوی سیاه کهن‌سال',
+          status: 'available',
+          price: '۱۸,۵۰۰,۰۰۰ تومان',
+          species: 'ریشه گردوی سیاه کهن‌سال (Black Walnut Root)',
+          dimensions: '۳۸ × ۳۲ × ۱۴ سانتی‌متر',
+          dimShort: { w: '۳۸', h: '۱۴' },
+          weight: '۲٫۴ کیلوگرم',
+          finish: 'روغن تانگ خالص و موم زنبور عسل',
+          year: '۱۴۰۴',
+          palette: { primary: '#4D3627', secondary: '#73533C', dark: '#2A1C14', light: '#9E7B5E', accent: '#C69D63', bg: '#EFE9DE' },
+          shape: 'bowl',
+          detailType: 'live-edge',
+          story: 'این قطعه از ریشه‌ی درخت گردویی صدساله در باغ‌های طالقان به دست آمده که پس از خشکسالیِ سالیان، به آرامی از خاک بیرون کشیده شد. سه سال در سایه‌ی انبار کارگاه استراحت کرد تا رطوبتش به تعادل برسد. در هنگام تراشِ حفره‌ی میانی، چرخش‌های درهم‌تنیده‌ی ریشه ما را وادار کرد که لبه‌ی طبیعی را همان‌گونه موج‌دار و نامتقارن نگه داریم؛ گویی هنوز جریان آرامِ آبِ زیرزمینی در آن نفس می‌کشد.'
+        },
+        {
+          id: 'CH-1404-02',
+          codeFa: 'CH-۱۴۰۴-۰۲',
+          title: 'شکافِ نور',
+          subtitle: 'تندیس ایستاده از زبان‌گنجشک سوخته با پیوند پروانه‌ای برنجی',
+          status: 'available',
+          price: '۲۴,۰۰۰,۰۰۰ تومان',
+          species: 'زبان‌گنجشک سوخته (تکنیک شو سوگی بان)',
+          dimensions: '۲۲ × ۱۶ × ۵۴ سانتی‌متر',
+          dimShort: { w: '۲۲', h: '۵۴' },
+          weight: '۳٫۸ کیلوگرم',
+          finish: 'روغن کتان پخته و واکس کارنوبا',
+          year: '۱۴۰۴',
+          palette: { primary: '#2B2623', secondary: '#453D37', dark: '#171412', light: '#7A6F66', accent: '#D4A857', bg: '#EBE4D8' },
+          shape: 'monolith',
+          detailType: 'brass-bowtie',
+          story: 'تنه‌ی این درخت زبان‌گنجشک در پی طوفانِ پاییزی در ارتفاعات مازندران شکسته بود. شکافِ عمودی و عمیقِ میانیِ آن که حاصل تنشِ خشک‌شدن بود، الهام‌بخشِ فرم نهایی شد. سطح چوب با تکنیک سنتی ژاپنی «شو سوگی بان» به آرامی سوزانده و برس‌کشی شد تا بافتِ زغالی و مخملی آن آشکار گردد و سپس دو پیوند پروانه‌ای از برنجِ دست‌تراش، شکاف را همچون دو نقطه‌ی نور در تاریکی مهار کردند.'
+        },
+        {
+          id: 'CH-1403-08',
+          codeFa: 'CH-۱۴۰۳-۰۸',
+          title: 'چرخه‌ی آوند',
+          subtitle: 'ظرف کشیده با لبه زنده از نارون گره‌دار (Burl Elm)',
+          status: 'sold',
+          price: '۱۶,۲۰۰,۰۰۰ تومان',
+          species: 'نارون گره‌دار (Burl Elm)',
+          dimensions: '۵۲ × ۱۹ × ۸ سانتی‌متر',
+          dimShort: { w: '۵۲', h: '۸' },
+          weight: '۱٫۶ کیلوگرم',
+          finish: 'شلاک طبیعی دست‌ساز و روغن بادام تلخ',
+          year: '۱۴۰۳',
+          palette: { primary: '#8C5E3C', secondary: '#B07D54', dark: '#54351F', light: '#D1A67E', accent: '#9B593B', bg: '#F1EBE0' },
+          shape: 'elongated',
+          detailType: 'burl-grain',
+          story: 'گره‌های متراکم و چشم‌مانندِ نارون از کمیاب‌ترین نقش‌های طبیعت‌اند که در پی واکنش درخت به زیست‌بومِ پیرامونش شکل می‌گیرند. این تخته پس از چهار سال خشک‌شدنِ طبیعی، با مغارهای منحنی به فرمی کشیده و قایق‌گونه تراشیده شد تا لبه‌ی پوست‌دارِ طبیعیِ آن بی‌کم‌وکاست حفظ شود و چشمِ بیننده در چرخشِ آوندها مکث کند.'
+        },
+        {
+          id: 'CH-1404-03',
+          codeFa: 'CH-۱۴۰۴-۰۳',
+          title: 'آرامشِ زیتون',
+          subtitle: 'گلدان مجسمه‌وارِ خشک‌آرا از تنه زیتون وحشی با بافت موج‌دار',
+          status: 'available',
+          price: '۱۲,۸۰۰,۰۰۰ تومان',
+          species: 'زیتون وحشی (Wild Olive)',
+          dimensions: '۱۸ × ۱۷ × ۲۹ سانتی‌متر',
+          dimShort: { w: '۱۸', h: '۲۹' },
+          weight: '۱٫۹ کیلوگرم',
+          finish: 'روغن گیاهی مات و موم طبیعی',
+          year: '۱۴۰۴',
+          palette: { primary: '#9B7A52', secondary: '#C2A378', dark: '#5C4428', light: '#DFC9A6', accent: '#755B3B', bg: '#F2ECE2' },
+          shape: 'vessel',
+          detailType: 'olive-wave',
+          story: 'چوب زیتون وحشیِ رودبار، با چگالی بالا و رگه‌های دودی و طلاییِ درهم‌تنیده، همچون نقاشیِ آبرنگی است که زمان بر تنه‌ی درخت کشیده است. فرم این گلدان خشک‌آرا با انحنایی آرام و دهانه‌ای باریک طراحی شده تا بدون نیاز به شاخه‌ی اضافه نیز همچون تندیسی مستقل در فضا بنشیند.'
+        },
+        {
+          id: 'CH-1404-04',
+          codeFa: 'CH-۱۴۰۴-۰۴',
+          title: 'سایه‌ی چنار',
+          subtitle: 'سینی تشریفاتی دست‌تراش با ردِ مغار از چنار رگه‌دار',
+          status: 'available',
+          price: '۱۴,۵۰۰,۰۰۰ تومان',
+          species: 'چنار رگه‌دار (Quarter-sawn Sycamore)',
+          dimensions: '۴۶ × ۲۸ × ۴٫۵ سانتی‌متر',
+          dimShort: { w: '۴۶', h: '۴٫۵' },
+          weight: '۱٫۳ کیلوگرم',
+          finish: 'روغن گردوی خوراکی و موم زنبور عسل',
+          year: '۱۴۰۴',
+          palette: { primary: '#B38E6B', secondary: '#CFAF8E', dark: '#75593E', light: '#E6D2BC', accent: '#8F6A4A', bg: '#F3EDE3' },
+          shape: 'tray',
+          detailType: 'gouge-marks',
+          story: 'این سینی تشریفاتی از شاخه‌ی هرس‌شده‌ی چناری کهن ساخته شده و به عمد از سنباده‌کاریِ آینه‌ای در سطح آن پرهیز شده است. صدها ضربه‌ی منظم و ریتمیکِ مغار دستی، بافتی لمسی و زنده پدید آورده که در نور مایلِ عصرگاهی، سایه‌روشن‌هایی شبیه به موج آب ایجاد می‌کند.'
+        },
+        {
+          id: 'CH-1403-11',
+          codeFa: 'CH-۱۴۰۳-۱۱',
+          title: 'پیوندِ باد',
+          subtitle: 'نیمکت کوتاه هنری یک‌تکه از تنه سنجد کهن با اتصالات چوبی آشکار',
+          status: 'sold',
+          price: '۳۹,۰۰۰,۰۰۰ تومان',
+          species: 'تنه سنجد کهن (Aged Russian Olive)',
+          dimensions: '۸۴ × ۳۴ × ۴۲ سانتی‌متر',
+          dimShort: { w: '۸۴', h: '۴۲' },
+          weight: '۱۴٫۵ کیلوگرم',
+          finish: 'روغن سخت گیاهی (Hardwax Oil)',
+          year: '۱۴۰۳',
+          palette: { primary: '#6E4F38', secondary: '#8E6A4E', dark: '#3E2A1C', light: '#B89578', accent: '#4A3525', bg: '#EDE6DA' },
+          shape: 'bench',
+          detailType: 'mortise-joinery',
+          story: 'تنه‌ی خمیده‌ی این درخت سنجد در برابر بادهای کویریِ شرق ایران بالیده بود. برای ساخت این نیمکت کوتاه و میز کنارمبلی، از هیچ میخ یا پیچ فلزی استفاده نشده و تمامی پایه‌ها با اتصالات کام‌وزبانه و گوه‌های چوبیِ آشکار در بدنه‌ی یک‌تکه قفل شده‌اند تا مهندسیِ صادقانه‌ی چوب در دیدرس باشد.'
+        },
+        {
+          id: 'CH-1404-05',
+          codeFa: 'CH-۱۴۰۴-۰۵',
+          title: 'موجِ افرا',
+          subtitle: 'مجسمه رومیزی انتزاعی از افرای موج‌دار با بافت ابریشمی',
+          status: 'available',
+          price: '۲۱,۰۰۰,۰۰۰ تومان',
+          species: 'افرای موج‌دار (Curly Maple)',
+          dimensions: '۲۶ × ۱۴ × ۳۶ سانتی‌متر',
+          dimShort: { w: '۲۶', h: '۳۶' },
+          weight: '۲٫۱ کیلوگرم',
+          finish: 'شلاک بی‌رنگ و پولیش دستی با موم کارنوبا',
+          year: '۱۴۰۴',
+          palette: { primary: '#C7A680', secondary: '#DFC5A4', dark: '#8A6B4A', light: '#F2E3CE', accent: '#B4654A', bg: '#F0EAE0' },
+          shape: 'ribbon',
+          detailType: 'silk-grain',
+          story: 'افرای موج‌دار به سبب شکستِ نور در الیافِ مواج خود، درخششی ابریشمی و سه‌بعدی دارد که با تغییر زاویه‌ی نگاه جابه‌جا می‌شود. این مجسمه‌ی انتزاعی با فرم پیچ‌خورده و سیال خود، برای همراهی با نورِ طبیعیِ پنجره تراشیده شده تا هر ساعت از روز چهره‌ای تازه بنماید.'
+        }
+      ];
+
+      /* Load persisted reserved IDs from localStorage safely */
+      var STORAGE_KEY = 'avang_reserved_artworks_v1';
+      function loadReservedIds() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveReservedId(id) {
+        try {
+          var list = loadReservedIds();
+          if (list.indexOf(id) === -1) {
+            list.push(id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          }
+        } catch (e) {
+          /* Ignore storage errors in restricted environments */
+        }
+      }
+
+      /* Apply persisted reservations on startup */
+      var reservedIds = loadReservedIds();
+      ARTWORKS.forEach(function (art) {
+        if (reservedIds.indexOf(art.id) !== -1) {
+          art.status = 'reserved';
+        }
+      });
+
+      /* App state */
+      var state = {
+        filter: 'all',
+        activeArtworkId: null,
+        activeViewIndex: 0,
+        lightboxZoomed: false
+      };
+
+      /* Generate bespoke museum-grade inline SVG for each artwork and view index (0..3) */
+      function renderArtworkSVG(art, viewIndex, uidSuffix) {
+        var uid = art.id.replace(/[^a-zA-Z0-9]/g, '') + '_' + viewIndex + '_' + (uidSuffix || 'm');
+        var p = art.palette;
+
+        /* Shared SVG defs for realistic wood grain and warm gallery lighting */
+        var defs = '' +
+          '<defs>' +
+            '<radialGradient id="gl_' + uid + '" cx="35%" cy="22%" r="75%">' +
+              '<stop offset="0%" stop-color="#FAF6EE" stop-opacity="0.95"/>' +
+              '<stop offset="60%" stop-color="' + p.bg + '" stop-opacity="1"/>' +
+              '<stop offset="100%" stop-color="#DDD4C6" stop-opacity="1"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="wd_' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="' + p.light + '"/>' +
+              '<stop offset="45%" stop-color="' + p.primary + '"/>' +
+              '<stop offset="100%" stop-color="' + p.dark + '"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="wd2_' + uid + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="' + p.secondary + '"/>' +
+              '<stop offset="55%" stop-color="' + p.primary + '"/>' +
+              '<stop offset="100%" stop-color="' + p.dark + '"/>' +
+            '</linearGradient>' +
+            '<filter id="gr_' + uid + '" x="-10%" y="-10%" width="120%" height="120%">' +
+              '<feTurbulence type="fractalNoise" baseFrequency="0.018 0.14" numOctaves="4" seed="7" result="noise"/>' +
+              '<feColorMatrix type="matrix" values="0.35 0 0 0 0  0.22 0 0 0 0  0.14 0 0 0 0  0 0 0 0.22 0" in="noise" result="coloredNoise"/>' +
+              '<feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="clipped"/>' +
+              '<feBlend mode="multiply" in="SourceGraphic" in2="clipped"/>' +
+            '</filter>' +
+            '<filter id="sh_' + uid + '" x="-20%" y="-20%" width="140%" height="140%">' +
+              '<feGaussianBlur in="SourceAlpha" stdDeviation="10"/>' +
+              '<feOffset dx="0" dy="14" result="offsetblur"/>' +
+              '<feComponentTransfer><feFuncA type="linear" slope="0.24"/></feComponentTransfer>' +
+              '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>' +
+            '</filter>' +
+          '</defs>';
+
+        /* Helper to draw the sculptural silhouette for view 0 and view 3 */
+        function getSculptureBody() {
+          if (art.shape === 'bowl') {
+            return '' +
+              '<path d="M165,245 C175,180 230,175 295,188 C355,198 415,172 440,228 C452,272 415,328 310,332 C205,335 156,298 165,245 Z" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<ellipse cx="302" cy="212" rx="115" ry="26" fill="' + p.dark + '" opacity="0.72"/>' +
+              '<path d="M188,214 C230,196 370,198 416,214 C378,234 232,235 188,214 Z" fill="' + p.secondary + '" opacity="0.45"/>' +
+              '<path d="M175,246 C225,274 375,272 432,236" fill="none" stroke="' + p.light + '" stroke-width="2" opacity="0.45"/>';
+          }
+          if (art.shape === 'monolith') {
+            return '' +
+              '<path d="M255,332 L264,104 C278,94 300,98 308,116 L305,230 L314,230 L318,98 C332,92 350,104 352,126 L360,332 Z" fill="url(#wd2_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<path d="M306,118 L302,292 L316,292 L316,102 Z" fill="#12100E"/>' +
+              '<polygon points="292,168 309,174 326,168 326,182 309,176 292,182" fill="' + p.accent + '"/>' +
+              '<polygon points="294,242 310,248 326,242 326,256 310,250 294,256" fill="' + p.accent + '"/>';
+          }
+          if (art.shape === 'elongated') {
+            return '' +
+              '<path d="M108,248 C155,212 240,218 305,216 C375,214 445,204 495,242 C468,288 395,305 300,304 C205,303 135,288 108,248 Z" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<path d="M142,244 C205,224 395,222 462,242 C412,268 195,268 142,244 Z" fill="' + p.dark + '" opacity="0.55"/>' +
+              '<circle cx="245" cy="272" r="14" fill="none" stroke="' + p.dark + '" stroke-width="2" opacity="0.5"/>' +
+              '<circle cx="365" cy="268" r="10" fill="none" stroke="' + p.dark + '" stroke-width="2" opacity="0.45"/>';
+          }
+          if (art.shape === 'vessel') {
+            return '' +
+              '<path d="M276,120 C276,114 324,114 324,120 C328,154 366,184 362,248 C358,298 336,332 300,332 C264,332 242,298 238,248 C234,184 272,154 276,120 Z" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<ellipse cx="300" cy="120" rx="24" ry="7" fill="' + p.dark + '"/>' +
+              '<path d="M252,215 C280,198 320,234 352,212" fill="none" stroke="' + p.dark + '" stroke-width="4" opacity="0.32"/>' +
+              '<path d="M248,262 C285,242 315,282 350,256" fill="none" stroke="' + p.light + '" stroke-width="3" opacity="0.38"/>';
+          }
+          if (art.shape === 'tray') {
+            return '' +
+              '<path d="M128,255 C128,225 180,214 300,214 C420,214 472,225 472,255 C472,286 420,302 300,302 C180,302 128,286 128,255 Z" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<ellipse cx="300" cy="252" rx="146" ry="30" fill="' + p.secondary + '" opacity="0.72"/>' +
+              '<path d="M180,252 Q210,242 240,252 T300,252 T360,252 T420,252" fill="none" stroke="' + p.dark + '" stroke-width="1.5" opacity="0.3"/>' +
+              '<path d="M195,264 Q225,254 255,264 T315,264 T375,264" fill="none" stroke="' + p.dark + '" stroke-width="1.5" opacity="0.25"/>';
+          }
+          if (art.shape === 'bench') {
+            return '' +
+              '<path d="M125,212 C185,204 415,204 475,212 L468,236 C410,232 190,232 132,236 Z" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<path d="M174,234 L156,332 L182,332 L198,234 Z" fill="url(#wd2_' + uid + ')"/>' +
+              '<path d="M426,234 L444,332 L418,332 L402,234 Z" fill="url(#wd2_' + uid + ')"/>' +
+              '<rect x="176" y="210" width="22" height="10" rx="1" fill="' + p.dark + '"/>' +
+              '<rect x="402" y="210" width="22" height="10" rx="1" fill="' + p.dark + '"/>';
+          }
+          /* ribbon (abstract maple sculpture) */
+          return '' +
+            '<path d="M274,330 C236,282 232,218 278,176 C318,138 308,96 292,86 C334,102 362,158 332,214 C308,258 334,296 344,330 Z" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+            '<path d="M278,176 C306,192 318,236 286,284" fill="none" stroke="' + p.light + '" stroke-width="3" opacity="0.55"/>' +
+            '<ellipse cx="308" cy="330" rx="52" ry="9" fill="' + p.dark + '" opacity="0.28"/>';
+        }
+
+        /* VIEW 0: Full sculptural view on museum plinth */
+        if (viewIndex === 0) {
+          return '' +
+            '<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + art.title + ' - نمای کلی">' +
+              defs +
+              '<rect width="600" height="450" fill="url(#gl_' + uid + ')"/>' +
+              /* Soft gallery wall light beam */
+              '<polygon points="150,0 450,0 540,450 60,450" fill="#FFFDF8" opacity="0.28"/>' +
+              /* Minimalist museum plinth */
+              '<rect x="110" y="330" width="380" height="120" fill="#E4DCD0"/>' +
+              '<line x1="110" y1="330" x2="490" y2="330" stroke="#CFC5B6" stroke-width="1.5"/>' +
+              '<ellipse cx="300" cy="333" rx="125" ry="12" fill="#2A1F16" opacity="0.16"/>' +
+              '<g filter="url(#sh_' + uid + ')">' + getSculptureBody() + '</g>' +
+            '</svg>';
+        }
+
+        /* VIEW 1: Macro wood grain and growth rings */
+        if (viewIndex === 1) {
+          var rings = '';
+          for (var r = 1; r <= 9; r++) {
+            rings += '<path d="M-20,' + (r * 48) + ' C140,' + (r * 48 - 28 + (r % 3) * 14) + ' 340,' + (r * 48 + 32) + ' 620,' + (r * 48 - 12) + '" fill="none" stroke="' + (r % 2 === 0 ? p.dark : p.light) + '" stroke-width="' + (r % 3 === 0 ? 5 : 2.2) + '" opacity="' + (r % 2 === 0 ? 0.38 : 0.25) + '"/>';
+          }
+          return '' +
+            '<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + art.title + ' - بافت چوب">' +
+              defs +
+              '<rect width="600" height="450" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              rings +
+              '<ellipse cx="320" cy="220" rx="85" ry="42" fill="none" stroke="' + p.dark + '" stroke-width="3" opacity="0.4"/>' +
+              '<ellipse cx="320" cy="220" rx="52" ry="24" fill="none" stroke="' + p.dark + '" stroke-width="2.5" opacity="0.45"/>' +
+              '<ellipse cx="320" cy="220" rx="22" ry="10" fill="' + p.dark + '" opacity="0.5"/>' +
+              '<rect x="24" y="24" width="552" height="402" fill="none" stroke="#FFFDF8" stroke-width="1" opacity="0.22"/>' +
+            '</svg>';
+        }
+
+        /* VIEW 2: Craftsmanship detail (joinery, brass inlay, carved gouges, or live-edge) */
+        if (viewIndex === 2) {
+          var detailArt = '';
+          if (art.detailType === 'brass-bowtie') {
+            detailArt = '' +
+              '<rect width="600" height="450" fill="url(#wd2_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<path d="M292,0 L282,450 L318,450 L306,0 Z" fill="#100E0C"/>' +
+              '<polygon points="185,165 300,196 415,165 415,285 300,254 185,285" fill="' + p.accent + '"/>' +
+              '<polygon points="192,174 300,202 408,174 408,276 300,248 192,276" fill="none" stroke="#FFF3D1" stroke-width="1.5" opacity="0.5"/>';
+          } else if (art.detailType === 'gouge-marks') {
+            var gouges = '';
+            for (var gy = 45; gy < 420; gy += 48) {
+              for (var gx = 30; gx < 570; gx += 72) {
+                gouges += '<path d="M' + gx + ',' + gy + ' Q' + (gx + 32) + ',' + (gy - 16) + ' ' + (gx + 64) + ',' + gy + ' Q' + (gx + 32) + ',' + (gy + 12) + ' ' + gx + ',' + gy + ' Z" fill="' + p.dark + '" opacity="0.16"/>';
+              }
+            }
+            detailArt = '<rect width="600" height="450" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' + gouges;
+          } else if (art.detailType === 'mortise-joinery') {
+            detailArt = '' +
+              '<rect width="600" height="450" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<rect x="195" y="135" width="210" height="180" rx="4" fill="' + p.dark + '" opacity="0.88"/>' +
+              '<rect x="215" y="155" width="170" height="140" fill="' + p.secondary + '"/>' +
+              '<rect x="288" y="155" width="24" height="140" fill="' + p.dark + '"/>' +
+              '<line x1="0" y1="225" x2="195" y2="225" stroke="' + p.dark + '" stroke-width="2" opacity="0.4"/>' +
+              '<line x1="405" y1="225" x2="600" y2="225" stroke="' + p.dark + '" stroke-width="2" opacity="0.4"/>';
+          } else {
+            detailArt = '' +
+              '<rect width="600" height="450" fill="url(#gl_' + uid + ')"/>' +
+              '<path d="M0,120 C130,96 220,165 340,132 C450,104 530,152 600,124 L600,450 L0,450 Z" fill="url(#wd_' + uid + ')" filter="url(#gr_' + uid + ')"/>' +
+              '<path d="M0,120 C130,96 220,165 340,132 C450,104 530,152 600,124 L600,152 C530,180 450,132 340,160 C220,192 130,126 0,148 Z" fill="' + p.dark + '" opacity="0.72"/>';
+          }
+          return '<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + art.title + ' - جزئیات ساخت">' + defs + detailArt + '</svg>';
+        }
+
+        /* VIEW 3: Architectural scale in serene room with exact cm dimension markers */
+        return '' +
+          '<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + art.title + ' - مقیاس در فضا">' +
+            defs +
+            '<rect width="600" height="450" fill="#F2ECE2"/>' +
+            /* Subtle architectural wall frame */
+            '<rect x="65" y="42" width="160" height="210" fill="none" stroke="#DDD4C6" stroke-width="1.5"/>' +
+            /* Minimal ceramic vase for scale reference */
+            '<path d="M462,254 C462,248 486,248 486,254 C496,282 504,312 496,330 L452,330 C444,312 452,282 462,254 Z" fill="#DED5C8"/>' +
+            '<path d="M474,252 Q488,210 512,188" fill="none" stroke="#8C7E6E" stroke-width="1.5"/>' +
+            /* Console table */
+            '<rect x="40" y="330" width="520" height="16" fill="#D5CBB9"/>' +
+            '<rect x="75" y="346" width="14" height="104" fill="#C4B8A4"/>' +
+            '<rect x="511" y="346" width="14" height="104" fill="#C4B8A4"/>' +
+            /* Scaled artwork centered on console */
+            '<g transform="translate(80, 128) scale(0.62)">' + getSculptureBody() + '</g>' +
+            /* Horizontal width dimension line */
+            '<line x1="175" y1="368" x2="355" y2="368" stroke="#6B6258" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="175" y1="362" x2="175" y2="374" stroke="#6B6258" stroke-width="1.2"/>' +
+            '<line x1="355" y1="362" x2="355" y2="374" stroke="#6B6258" stroke-width="1.2"/>' +
+            '<text x="265" y="390" text-anchor="middle" fill="#4A3525" font-size="13" font-family="Vazirmatn, sans-serif">' + art.dimShort.w + ' سانتی‌متر</text>' +
+            /* Vertical height dimension line */
+            '<line x1="145" y1="185" x2="145" y2="330" stroke="#6B6258" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="139" y1="185" x2="151" y2="185" stroke="#6B6258" stroke-width="1.2"/>' +
+            '<line x1="139" y1="330" x2="151" y2="330" stroke="#6B6258" stroke-width="1.2"/>' +
+            '<text x="112" y="262" text-anchor="middle" fill="#4A3525" font-size="13" font-family="Vazirmatn, sans-serif">' + art.dimShort.h + ' سم</text>' +
+          '</svg>';
+      }
+
+      /* Helper for status label & badge class */
+      function getStatusInfo(status) {
+        if (status === 'available') {
+          return { label: 'موجود — ۱ از ۱', short: 'موجود', cls: 'status-available' };
+        }
+        if (status === 'reserved') {
+          return { label: 'رزرو / واگذار شده', short: 'رزرو / واگذار شده', cls: 'status-sold' };
+        }
+        return { label: 'واگذار شده', short: 'واگذار شده', cls: 'status-sold' };
+      }
+
+      /* Render Hero Showcase */
+      function renderHero() {
+        var heroEl = document.getElementById('heroShowcase');
+        if (heroEl) {
+          heroEl.innerHTML = renderArtworkSVG(ARTWORKS[0], 0, 'hero');
+        }
+      }
+
+      /* Render Filter Bar with live Persian counts */
+      function renderFilters() {
+        var total = ARTWORKS.length;
+        var avail = ARTWORKS.filter(function (a) { return a.status === 'available'; }).length;
+        var sold = total - avail;
+
+        var filters = [
+          { key: 'all', label: 'همه آثار', count: total },
+          { key: 'available', label: 'آثار موجود', count: avail },
+          { key: 'sold', label: 'واگذارشده‌ها', count: sold }
+        ];
+
+        var bar = document.getElementById('filterBar');
+        bar.innerHTML = filters.map(function (f) {
+          var activeCls = state.filter === f.key ? ' active' : '';
+          return '<button type="button" class="filter-btn' + activeCls + '" data-filter="' + f.key + '" role="tab" aria-selected="' + (state.filter === f.key) + '">' +
+            '<span>' + f.label + '</span>' +
+            '<span class="filter-count">(' + toFaDigits(f.count) + ')</span>' +
+          '</button>';
+        }).join('');
+
+        bar.querySelectorAll('.filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.filter = btn.getAttribute('data-filter');
+            renderFilters();
+            renderGallery();
+          });
+        });
+      }
+
+      /* Render Gallery Grid */
+      function renderGallery() {
+        var grid = document.getElementById('galleryGrid');
+        var list = ARTWORKS.filter(function (art) {
+          if (state.filter === 'available') return art.status === 'available';
+          if (state.filter === 'sold') return art.status !== 'available';
+          return true;
+        });
+
+        grid.innerHTML = list.map(function (art) {
+          var st = getStatusInfo(art.status);
+          var priceCls = art.status === 'available' ? 'art-price' : 'art-price muted';
+          return '' +
+            '<article class="art-card" data-id="' + art.id + '" tabindex="0" role="button" aria-label="مشاهده جزئیات اثر ' + art.title + '">' +
+              '<div class="art-card-media">' +
+                renderArtworkSVG(art, 0, 'card') +
+                '<span class="status-badge ' + st.cls + '">' + st.short + '</span>' +
+              '</div>' +
+              '<div class="art-card-body">' +
+                '<div class="art-card-meta">' +
+                  '<span>' + art.codeFa + '</span>' +
+                  '<span>' + art.year + '</span>' +
+                '</div>' +
+                '<h3 class="art-card-title">' + art.title + '</h3>' +
+                '<p class="art-card-subtitle">' + art.subtitle + '</p>' +
+                '<div class="art-card-footer">' +
+                  '<span class="' + priceCls + '">' + art.price + '</span>' +
+                  '<span class="art-link-hint">مشاهده اثر ←</span>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+
+        grid.querySelectorAll('.art-card').forEach(function (card) {
+          var id = card.getAttribute('data-id');
+          card.addEventListener('click', function () { openArtworkModal(id); });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openArtworkModal(id);
+            }
+          });
+        });
+      }
+
+      /* Open Artwork Detail Exhibition Modal */
+      function openArtworkModal(id) {
+        var art = ARTWORKS.find(function (a) { return a.id === id; });
+        if (!art) return;
+
+        state.activeArtworkId = id;
+        state.activeViewIndex = 0;
+
+        var st = getStatusInfo(art.status);
+        document.getElementById('modalCode').textContent = 'کد اثر: ' + art.codeFa;
+        var badge = document.getElementById('modalStatusBadge');
+        badge.textContent = st.label;
+        badge.className = 'status-badge ' + st.cls;
+
+        document.getElementById('modalTitle').textContent = art.title;
+        document.getElementById('modalSubtitle').textContent = art.subtitle;
+        document.getElementById('modalPrice').textContent = art.price;
+        document.getElementById('modalStory').textContent = art.story;
+
+        var specs = [
+          ['گونه چوب', art.species],
+          ['ابعاد (طول × عرض × ارتفاع)', art.dimensions],
+          ['وزن تقریبی', art.weight],
+          ['نوع فینیش و روکش', art.finish],
+          ['سال ساخت', art.year],
+          ['کد اثر', art.codeFa],
+          ['وضعیت موجودی', st.label]
+        ];
+
+        document.getElementById('modalSpecsBody').innerHTML = specs.map(function (row) {
+          return '<tr><th>' + row[0] + '</th><td>' + row[1] + '</td></tr>';
+        }).join('');
+
+        var actionArea = document.getElementById('modalActionArea');
+        if (art.status === 'available') {
+          actionArea.innerHTML = '<button type="button" class="btn btn-terracotta" id="modalOrderBtn" style="width: 100%;">درخواست تملک و ثبت سفارش این اثر</button>';
+          document.getElementById('modalOrderBtn').addEventListener('click', function () {
+            closeArtworkModal();
+            selectArtworkForOrder(art.id);
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+          });
+        } else {
+          actionArea.innerHTML = '<div class="sold-notice">این اثر تک‌نسخه پیش‌تر به مجموعه‌دار واگذار شده است.</div>';
+        }
+
+        renderModalAngles(art);
+
+        var modal = document.getElementById('artworkModal');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      /* Render main image and 4 angle thumbnails inside modal */
+      function renderModalAngles(art) {
+        var stage = document.getElementById('modalMainStage');
+        stage.innerHTML = renderArtworkSVG(art, state.activeViewIndex, 'stage') +
+          '<button type="button" class="zoom-hint-btn" id="openLightboxBtn">بزرگ‌نمایی و وضوح بالا</button>';
+
+        stage.onclick = function () { openLightbox(); };
+
+        var thumbsEl = document.getElementById('modalAngleThumbs');
+        thumbsEl.innerHTML = VIEW_LABELS.map(function (lbl, idx) {
+          var activeCls = idx === state.activeViewIndex ? ' active' : '';
+          return '<button type="button" class="angle-thumb' + activeCls + '" data-idx="' + idx + '">' +
+            '<div class="angle-thumb-visual">' + renderArtworkSVG(art, idx, 'th') + '</div>' +
+            '<span class="angle-thumb-label">' + lbl + '</span>' +
+          '</button>';
+        }).join('');
+
+        thumbsEl.querySelectorAll('.angle-thumb').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeViewIndex = parseInt(btn.getAttribute('data-idx'), 10);
+            renderModalAngles(art);
+          });
+        });
+      }
+
+      function closeArtworkModal() {
+        document.getElementById('artworkModal').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      /* Fullscreen Lightbox controls */
+      function openLightbox() {
+        var art = ARTWORKS.find(function (a) { return a.id === state.activeArtworkId; });
+        if (!art) return;
+        state.lightboxZoomed = false;
+        updateLightboxContent(art);
+        document.getElementById('lightbox').classList.add('open');
+      }
+
+      function updateLightboxContent(art) {
+        var wrap = document.getElementById('lbSvgWrap');
+        wrap.classList.toggle('zoomed', state.lightboxZoomed);
+        wrap.innerHTML = renderArtworkSVG(art, state.activeViewIndex, 'lb');
+        document.getElementById('lbCaption').textContent = art.title + ' — ' + VIEW_LABELS[state.activeViewIndex];
+        document.getElementById('lbCounter').textContent = toFaDigits(state.activeViewIndex + 1) + ' از ' + toFaDigits(VIEW_LABELS.length);
+        document.getElementById('lbZoomBtn').textContent = state.lightboxZoomed ? 'بازگشت به اندازه عادی' : 'بزرگ‌نمایی';
+      }
+
+      function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+
+      /* Populate Order Select with ONLY available artworks */
+      function populateOrderSelector(preferredId) {
+        var select = document.getElementById('artworkSelect');
+        var availableList = ARTWORKS.filter(function (a) { return a.status === 'available'; });
+
+        if (availableList.length === 0) {
+          select.innerHTML = '<option value="">تمامی آثار این مجموعه واگذار شده‌اند</option>';
+          select.disabled = true;
+          document.getElementById('submitOrderBtn').disabled = true;
+          updateOrderSummary(null);
+          return;
+        }
+
+        select.disabled = false;
+        document.getElementById('submitOrderBtn').disabled = false;
+        select.innerHTML = availableList.map(function (a) {
+          return '<option value="' + a.id + '">' + a.title + ' (' + a.codeFa + ') — ' + a.price + '</option>';
+        }).join('');
+
+        if (preferredId && availableList.some(function (a) { return a.id === preferredId; })) {
+          select.value = preferredId;
+        }
+
+        updateOrderSummary(select.value);
+      }
+
+      function selectArtworkForOrder(id) {
+        /* Ensure form is visible if a previous receipt was open */
+        document.getElementById('orderFormCard').style.display = 'block';
+        document.getElementById('receiptBox').classList.remove('visible');
+        populateOrderSelector(id);
+      }
+
+      function updateOrderSummary(id) {
+        var visualEl = document.getElementById('orderPreviewVisual');
+        var metaEl = document.getElementById('orderPreviewMeta');
+        var art = ARTWORKS.find(function (a) { return a.id === id; });
+
+        if (!art) {
+          visualEl.innerHTML = '';
+          metaEl.innerHTML = '<p style="font-size: 0.9rem;">در حال حاضر تمامی آثار مجموعه تک‌نسخه واگذار شده‌اند. برای اطلاع از مجموعه بعدی با کارگاه در تماس باشید.</p>';
+          return;
+        }
+
+        visualEl.innerHTML = renderArtworkSVG(art, 0, 'ord');
+        metaEl.innerHTML = '' +
+          '<div style="font-size: 0.78rem; color: var(--terracotta); margin-bottom: 0.25rem;">اثر انتخاب‌شده (۱ از ۱)</div>' +
+          '<h3 style="font-size: 1.2rem; color: var(--walnut); margin-bottom: 0.25rem;">' + art.title + '</h3>' +
+          '<p style="font-size: 0.86rem; margin-bottom: 0.85rem;">' + art.subtitle + '</p>' +
+          '<div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--sand); font-size: 0.9rem;">' +
+            '<span style="color: var(--stone);">کد: ' + art.codeFa + '</span>' +
+            '<strong style="color: var(--charcoal);">' + art.price + '</strong>' +
+          '</div>';
+      }
+
+      /* Form validation and submission */
+      function handleOrderSubmit(e) {
+        e.preventDefault();
+
+        var artId = document.getElementById('artworkSelect').value;
+        var name = document.getElementById('buyerName').value.trim();
+        var phone = document.getElementById('buyerPhone').value.trim();
+        var email = document.getElementById('buyerEmail').value.trim();
+        var address = document.getElementById('buyerAddress').value.trim();
+        var note = document.getElementById('buyerNote').value.trim();
+
+        var valid = true;
+
+        function setErr(id, show) {
+          document.getElementById(id).classList.toggle('visible', show);
+          if (show) valid = false;
+        }
+
+        var art = ARTWORKS.find(function (a) { return a.id === artId && a.status === 'available'; });
+        setErr('errArtwork', !art);
+        setErr('errName', name.length < 3);
+        setErr('errPhone', phone.replace(/[^\d۰-۹]/g, '').length < 8);
+        setErr('errEmail', email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+        setErr('errAddress', address.length < 10);
+
+        if (!valid) return;
+
+        /* Update artwork status immediately across app and persist */
+        art.status = 'reserved';
+        saveReservedId(art.id);
+
+        /* Generate unique tracking code */
+        var randNum = Math.floor(1000 + Math.random() * 9000);
+        var trackingCode = 'AVG-1405-' + randNum;
+
+        /* Populate receipt */
+        document.getElementById('receiptTrackingCode').textContent = trackingCode;
+        var rows = [
+          ['نام اثر', art.title + ' (' + art.codeFa + ')'],
+          ['مبلغ اثر', art.price],
+          ['نام خریدار', name],
+          ['شماره تماس', toFaDigits(phone)],
+          ['آدرس ارسال', address]
+        ];
+        if (note) {
+          rows.push(['یادداشت', note]);
+        }
+
+        document.getElementById('receiptDetails').innerHTML = rows.map(function (r) {
+          return '<div class="receipt-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
+        }).join('');
+
+        /* Swap form for receipt and refresh gallery & selectors */
+        document.getElementById('orderFormCard').style.display = 'none';
+        document.getElementById('receiptBox').classList.add('visible');
+        document.getElementById('orderForm').reset();
+
+        renderFilters();
+        renderGallery();
+        populateOrderSelector(null);
+      }
+
+      /* Copy tracking code using execCommand for iframe compatibility */
+      function copyTrackingCode() {
+        var code = document.getElementById('receiptTrackingCode').textContent;
+        var btn = document.getElementById('copyCodeBtn');
+        var temp = document.createElement('textarea');
+        temp.value = code;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          btn.textContent = 'کپی شد';
+          setTimeout(function () { btn.textContent = 'کپی کد رهگیری'; }, 2000);
+        } catch (err) {
+          /* Silent fallback */
+        }
+        document.body.removeChild(temp);
+      }
+
+      /* Bind global events */
+      function bindEvents() {
+        /* Mobile menu toggle */
+        var menuBtn = document.getElementById('mobileMenuBtn');
+        var navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', function () {
+          var isOpen = navLinks.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        navLinks.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        /* Modal close handlers */
+        document.getElementById('closeModalBtn').addEventListener('click', closeArtworkModal);
+        document.getElementById('artworkModal').addEventListener('click', function (e) {
+          if (e.target === this) closeArtworkModal();
+        });
+
+        /* Lightbox handlers */
+        document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+        document.getElementById('lbZoomBtn').addEventListener('click', function () {
+          var art = ARTWORKS.find(function (a) { return a.id === state.activeArtworkId; });
+          if (!art) return;
+          state.lightboxZoomed = !state.lightboxZoomed;
+          updateLightboxContent(art);
+        });
+        document.getElementById('lbSvgWrap').addEventListener('click', function () {
+          var art = ARTWORKS.find(function (a) { return a.id === state.activeArtworkId; });
+          if (!art) return;
+          state.lightboxZoomed = !state.lightboxZoomed;
+          updateLightboxContent(art);
+        });
+        document.getElementById('lbPrevBtn').addEventListener('click', function () {
+          var art = ARTWORKS.find(function (a) { return a.id === state.activeArtworkId; });
+          if (!art) return;
+          state.activeViewIndex = (state.activeViewIndex - 1 + VIEW_LABELS.length) % VIEW_LABELS.length;
+          state.lightboxZoomed = false;
+          updateLightboxContent(art);
+          renderModalAngles(art);
+        });
+        document.getElementById('lbNextBtn').addEventListener('click', function () {
+          var art = ARTWORKS.find(function (a) { return a.id === state.activeArtworkId; });
+          if (!art) return;
+          state.activeViewIndex = (state.activeViewIndex + 1) % VIEW_LABELS.length;
+          state.lightboxZoomed = false;
+          updateLightboxContent(art);
+          renderModalAngles(art);
+        });
+
+        /* Keyboard navigation for modal and lightbox */
+        document.addEventListener('keydown', function (e) {
+          var lbOpen = document.getElementById('lightbox').classList.contains('open');
+          var modalOpen = document.getElementById('artworkModal').classList.contains('open');
+
+          if (e.key === 'Escape') {
+            if (lbOpen) closeLightbox();
+            else if (modalOpen) closeArtworkModal();
+          } else if (lbOpen && e.key === 'ArrowRight') {
+            document.getElementById('lbPrevBtn').click();
+          } else if (lbOpen && e.key === 'ArrowLeft') {
+            document.getElementById('lbNextBtn').click();
+          }
+        });
+
+        /* Order form events */
+        document.getElementById('artworkSelect').addEventListener('change', function (e) {
+          updateOrderSummary(e.target.value);
+        });
+        document.getElementById('orderForm').addEventListener('submit', handleOrderSubmit);
+        document.getElementById('copyCodeBtn').addEventListener('click', copyTrackingCode);
+        document.getElementById('newOrderBtn').addEventListener('click', function () {
+          document.getElementById('receiptBox').classList.remove('visible');
+          document.getElementById('orderFormCard').style.display = 'block';
+          populateOrderSelector(null);
+        });
+      }
+
+      /* Initialize gallery */
+      renderHero();
+      renderFilters();
+      renderGallery();
+      populateOrderSelector(null);
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
